@@ -1,5 +1,9 @@
 # EXOFASTv2 Batch Transit Modelling (Toplu Geçiş Modelleme)
 
+[![CI](https://github.com/duruburak/EXOFASTv2-Batch-Transit-Modelling/actions/workflows/ci.yml/badge.svg)](https://github.com/duruburak/EXOFASTv2-Batch-Transit-Modelling/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+
 > 🌐 **Dil:** [English (README.md)](README.md) | **Türkçe**
 
 [**EXOFASTv2**](https://github.com/jdeast/EXOFASTv2) kullanarak **onlarca veya yüzlerce tekil ötegezegen geçiş ışık eğrisini paralel ve toplu şekilde** modellemek için hazırlanmış sade, taşınabilir komut satırı aracı ve sarmalayıcı betikler.

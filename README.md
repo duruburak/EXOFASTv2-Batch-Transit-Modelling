@@ -1,5 +1,9 @@
 # EXOFASTv2 Batch Transit Modelling
 
+[![CI](https://github.com/duruburak/EXOFASTv2-Batch-Transit-Modelling/actions/workflows/ci.yml/badge.svg)](https://github.com/duruburak/EXOFASTv2-Batch-Transit-Modelling/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+
 > 🌐 **Language:** **English** | [Türkçe (README.tr.md)](README.tr.md)
 
 A lightweight, portable CLI and runner wrapper for modeling **dozens or hundreds of single exoplanet transit light curves in parallel** with [**EXOFASTv2**](https://github.com/jdeast/EXOFASTv2) — without needing a commercial IDL license (via open-source **GDL v1.1+** on Windows WSL, Linux, or macOS) while also supporting **commercial IDL**.

@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this pipeline, please cite upstream EXOFASTv2 (Eastman et al. 2019) and optionally this wrapper repository."
 title: "EXOFASTv2 Batch Transit Modelling"
 type: software
+version: "1.0.0"
 license: MIT
+repository-code: "https://github.com/duruburak/EXOFASTv2-Batch-Transit-Modelling"
 abstract: "Lightweight, portable CLI and GDL/IDL wrapper for parallel batch single-transit light-curve modeling with EXOFASTv2."
 authors:
   - name: "EXOFASTv2 Batch Transit Modelling Contributors"
