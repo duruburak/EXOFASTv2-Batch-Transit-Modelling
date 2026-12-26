@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local user configs & outputs
+config.yaml
+config.local.yaml
+results/
+results*/
+outputs/
+outputs*/
+runs/
+data/
+transits/
+manifest.json
+run_meta.json
+qc_summary*.csv
+*_midtransit_times.txt
+*_midtransit_times.csv
+
+# Upstream EXOFASTv2 (clone separately; do not commit into this repo)
+EXOFASTv2/
+
+# EXOFASTv2 / GDL / IDL run artifacts
+_run_transit.pro
+_runtime_*
+_engine_stdout.log
+_prev_run/
+*.median.*
+*.transits.*
+*.qc_plot.png
+*.idl
+*.ps
+*.eps
+*.pdf
+*.log
+modelfiles/
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

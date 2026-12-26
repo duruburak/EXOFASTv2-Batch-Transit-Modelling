@@ -1,0 +1,31 @@
+# =============================================================================
+# Synthetic Example Prior File for Single-Transit EXOFASTv2 TTV Modeling
+# Format: <parameter_name> <starting_value> [gaussian_width] [lower_bound] [upper_bound]
+#   - 1 number  -> starting value only (parameter floats freely)
+#   - 2 numbers -> Gaussian prior (value +/- width); width = 0 fixes the parameter
+# =============================================================================
+
+# Stellar parameters from literature (Gaussian priors)
+# Because external stellar priors are provided, run with nomist=[1B] (default).
+rstar    1.200  0.040
+teff     6100   120
+feh      0.00   0.08
+
+# Stellar mass starting value (free, constrained indirectly by transit density & rstar)
+logmstar 0.050
+
+# Orbital period held FIXED (width = 0) for single-transit mid-time (Tc) extraction
+# logp = log10(P_days). Here P = 3.0000000 d -> log10(3.0) = 0.4771212547
+logp     0.4771212547 0
+
+# Starting guesses only for planet-to-star radius ratio (Rp/R*) and cos(i)
+p        0.110
+cosi     0.060
+
+# NOTE 1: Do NOT put a prior on `tc` for single-transit TTV fits — let EXOFASTv2
+#         center on the light-curve window automatically.
+# NOTE 2: If you know the planet mass (in solar masses), add e.g.:
+#         mpsun 0.0010 0.0001
+#         If you omit `mpsun` and run with chen=[0B] (default), fit_transit_single.pro
+#         automatically adds `mpsun 1e-6 0` to a runtime copy in the output folder
+#         without modifying this original file.

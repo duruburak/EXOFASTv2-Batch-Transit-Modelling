@@ -1,0 +1,93 @@
+# =============================================================================
+# EXOFASTv2 Batch Transit Modelling — Example Configuration
+# Copy this file to `config.yaml` and edit the paths and settings below.
+# Any CLI flag overrides the value in this file.
+# =============================================================================
+
+# Label used as output file prefix (e.g. ExamplePlanetb.median.csv)
+target_name: "ExamplePlanetb"
+
+# Orbital period in days (used for recentering tc/tco to the data window & QC)
+period_days: 3.0000000
+
+# Path to your upstream EXOFASTv2 clone (https://github.com/jdeast/EXOFASTv2).
+# Can be placed ANYWHERE on disk (Windows path or Linux/WSL path).
+# Leave commented out to use the $EXOFAST_PATH environment variable or ./EXOFASTv2.
+# exofast_dir: "E:/Tools/EXOFASTv2"      # Windows example (auto-mapped to /mnt/e/... in WSL)
+# exofast_dir: "/home/user/EXOFASTv2"    # Linux / macOS / WSL example
+
+# Execution environment:
+#   auto    -> wsl-gdl on Windows, gdl (or idl) on Linux/macOS
+#   wsl-gdl -> Windows calling GDL inside WSL
+#   gdl     -> Native Linux / macOS / WSL GDL
+#   idl     -> Commercial IDL (does NOT load GDL shims)
+runtime: "auto"
+# wsl_distro: "Ubuntu"   # Optional: specify a WSL distribution name on Windows
+
+# Extra IDL/GDL library directories if not in standard system locations
+# extra_lib_dirs:
+#   - "/opt/astrolib"
+#   - "/opt/coyote"
+
+# Input & output locations (your original data_dir is NEVER modified)
+data_dir: "./examples"
+prior_file: "./examples/sample.priors"
+out_dir: "./results_example"
+recursive: true
+# glob: "**/*.dat"       # Optional: restrict discovered files
+
+# Default filter/telescope tags when filenames are NOT already nYYYYMMDD.BAND.TEL.dat
+# Valid Claret limb-darkening bands:
+#   U, B, V, R, I, J, H, K, Sloanu, Sloang, Sloanr, Sloani, Sloanz,
+#   Kepler, CoRoT, TESS, Spit36, Spit45, Spit58, Spit80, u, b, v, y
+default_band: "TESS"
+default_telescope: "TESS"
+default_source: "TESS"
+
+# Optional regex rules matched against each file's relative path inside data_dir
+# (first matching rule wins; skipped if filename already starts with nYYYYMMDD.BAND.TEL)
+rules:
+  - match: "TESS"
+    band: "TESS"
+    telescope: "TESS"
+    source: "TESS"
+  - match: "ground_R|filter_R"
+    band: "R"
+    telescope: "Ground"
+    source: "Ground_R"
+  - match: "ground_I|filter_I"
+    band: "I"
+    telescope: "Ground"
+    source: "Ground_I"
+
+# Parallelism & batching
+# Recommended workers: 2-6 (roughly 50-75% of physical CPU cores; GDL is single-threaded)
+workers: 4
+# batch_size: 20         # Optional: run at most N pending transits per invocation
+retries: 2               # Auto-retry count for rare GDL RANDOMU==1.0 crash
+
+# EXOFASTv2 modeling options
+fit:
+  circular: true         # true -> circular=[1B]; false -> eccentric (sets novcve=[1B])
+  nomist: true           # true -> disable MIST isochrones (recommended for single-transit TTV)
+  chen: false            # false -> disable Chen & Kipping (2017) M-R relation
+  negligible_mass_guard: true  # Auto-adds 'mpsun 1e-6 0' if chen=false and no mass prior exists
+
+  # Required when circular: false on a single transit (no RV/secondary eclipse):
+  # ecc_prior: [0.0051, 0.0010]
+  # omega_prior: [269.0, 3.0]
+
+  # Long-cadence exposure integration (uncomment for Kepler 29.4m or TESS 10m/30m FFI):
+  # exptime: 29.4
+  # ninterp: 10
+
+  maxsteps: 5000
+  nthin: 5
+  ntemps: 1
+  maxtime: 900           # Max wall seconds per transit (e.g. 900s = 15m; increase to 1800-2400 for noisy/eccentric fits)
+  nthreads: 1            # Commercial IDL only (keep 1 for GDL)
+
+# Optional QC sanity bounds
+qc:
+  # p_range: [0.08, 0.14]  # Flag Rp/R* outside this interval
+  b_max: 0.90              # Flag grazing fits with impact parameter b > b_max

@@ -1,0 +1,10 @@
+# Keep Unix LF line endings for IDL/GDL scripts, patches, and light-curve data
+* text=auto
+*.pro text eol=lf
+*.patch text eol=lf
+*.dat text eol=lf
+*.priors text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

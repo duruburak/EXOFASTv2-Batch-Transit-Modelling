@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite upstream EXOFASTv2 (Eastman et al. 2019) and optionally this wrapper repository."
+title: "EXOFASTv2 Batch Transit Modelling"
+type: software
+license: MIT
+abstract: "Lightweight, portable CLI and GDL/IDL wrapper for parallel batch single-transit light-curve modeling with EXOFASTv2."
+authors:
+  - name: "EXOFASTv2 Batch Transit Modelling Contributors"
+references:
+  - type: article
+    title: "EXOFASTv2: A public, generalized, publication-quality exoplanet modeling code"
+    authors:
+      - family-names: "Eastman"
+        given-names: "Jason D."
+    year: 2019
+    identifiers:
+      - type: other
+        value: "arXiv:1907.09480"
+    url: "https://github.com/jdeast/EXOFASTv2"

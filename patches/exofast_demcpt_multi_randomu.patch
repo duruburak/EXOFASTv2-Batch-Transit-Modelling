@@ -1,0 +1,13 @@
+diff --git a/exofast_demcpt_multi.pro b/exofast_demcpt_multi.pro
+index 1111111..2222222 100644
+--- a/exofast_demcpt_multi.pro
++++ b/exofast_demcpt_multi.pro
+@@ -424,7 +424,7 @@
+                   ;; differential evolution mcmc step (Ter Braak, 2006)
+                   
+                   ;; pick a second random chain (that isn't self or the first)
+-                  r2=floor(call_function(randomfunc,seed)*(nchains-2))
++                  r2=floor(call_function(randomfunc,seed)*(nchains-2)) < (nchains-3)
+                   if r2 ge r1 then r2+=1
+                   if r2 ge j then r2+=1
+                   if r2 eq r1 then r2+=1
